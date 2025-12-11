@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澎湖追風節（風箏大賽）活動規劃方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FFFFFF;
+        }
+        .card {
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        .highlight-gradient-blue {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.05));
+        }
+        .highlight-gradient-pink {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0), rgba(236, 72, 153, 0.05));
+        }
+        .highlight-gradient-green {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.05));
+        }
+        .highlight-gradient-yellow {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0), rgba(250, 204, 21, 0.05));
+        }
+        .highlight-gradient-purple {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0), rgba(168, 85, 247, 0.05));
+        }
+        .highlight-gradient-teal {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0), rgba(20, 184, 166, 0.05));
+        }
+        .bg-kite-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e7eb' fill-opacity='0.05'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm10 0c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+            <!-- 主标题卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col justify-center items-center text-center bg-gradient-to-br from-blue-50 to-indigo-50">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative z-10">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500 rounded-full mb-4">
+                        <i class="fa-solid fa-kite text-white text-2xl"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2">澎湖追風節</h1>
+                    <p class="text-xl md:text-2xl text-gray-600 mb-4">風箏大賽活動規劃方案</p>
+                    <p class="text-gray-500">讓夢想飛翔，讓愛蔓延</p>
+                </div>
+            </div>
+
+            <!-- 活动背景卡片 -->
+            <div class="card md:col-span-2 p-6 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-pink"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-map-location-dot text-pink-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">活動背景</h2>
+                    </div>
+                    <p class="text-gray-600 mb-4">澎湖列島由64個島嶼組成，旅遊業存在明顯的季節性失衡問題。追風節旨在填補秋冬季節慶空白，打造全新旅遊亮點。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa-solid fa-calendar-alt mr-2"></i>
+                        <span>2026年首屆，預計5萬人次參與</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 活动目标卡片 -->
+            <div class="card md:col-span-2 p-6 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-bullseye text-green-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">活動目標</h2>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>填補澎湖秋冬季節慶空白，延長旅遊季</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>打造亞洲知名風箏節品牌</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>帶動當地經濟，創造就業機會</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 目标受众卡片 -->
+            <div class="card md:col-span-4 p-6 bg-gradient-to-br from-purple-50 to-pink-50">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-users text-purple-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">目標受眾定位</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3 mx-auto">
+                                <i class="fa-solid fa-child-reaching text-blue-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-center mb-2">家庭遊客</h3>
+                            <p class="text-sm text-gray-600 text-center">偏好親子友善設施，適合全家參與的風箏體驗</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="flex items-center justify-center w-12 h-12 bg-pink-100 rounded-full mb-3 mx-auto">
+                                <i class="fa-solid fa-heart text-pink-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-center mb-2">情侶群體</h3>
+                            <p class="text-sm text-gray-600 text-center">追求浪漫體驗，喜歡獨特的約會場景和紀念</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-3 mx-auto">
+                                <i class="fa-solid fa-camera-retro text-green-500"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-center mb-2">島嶼愛好者</h3>
+                            <p class="text-sm text-gray-600 text-center">熱愛島嶼風光但不喜歡水上活動的旅行者</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 气候优势卡片 -->
+            <div class="card md:col-span-2 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-yellow"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-wind text-yellow-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">9-11月風力優勢</h2>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-yellow-600">22.5-28°C</p>
+                            <p class="text-sm text-gray-500">平均氣溫</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-yellow-600">5.5mph</p>
+                            <p class="text-sm text-gray-500">平均風速</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-yellow-600">2.2-6.7mm</p>
+                            <p class="text-sm text-gray-500">平均降水量</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">9-11月是澎湖風力最強且最穩定的時期，平均風速可達5.5英里/小時，為風箏飛行提供理想的自然環境。</p>
+                </div>
+            </div>
+
+            <!-- 旅游数据卡片 -->
+            <div class="card md:col-span-2 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-teal"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-chart-line text-teal-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">旅遊數據分析</h2>
+                    </div>
+                    <div class="h-48">
+                        <canvas id="touristChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 三大岛屿卡片 -->
+            <div class="card md:col-span-4 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-anchor text-blue-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">三大放風箏絕佳島嶼</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-blue-500">
+                            <h3 class="text-lg font-semibold mb-2">西嶼島（漁翁島）</h3>
+                            <p class="text-sm text-gray-600 mb-3">二崁草原場地，面積91.38公頃，視野遼闊，無障礙物，東北季風充足。</p>
+                            <div class="flex items-center text-xs text-blue-600">
+                                <i class="fa-solid fa-landmark mr-1"></i>
+                                <span>二崁傳統聚落可順道參觀</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-pink-500">
+                            <h3 class="text-lg font-semibold mb-2">七美島</h3>
+                            <p class="text-sm text-gray-600 mb-3">大獅風景區場地，壯觀的玄武岩地貌，與浪漫的雙心石滬相映成趣。</p>
+                            <div class="flex items-center text-xs text-pink-600">
+                                <i class="fa-solid fa-heart mr-1"></i>
+                                <span>情侶必打卡的浪漫景點</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-green-500">
+                            <h3 class="text-lg font-semibold mb-2">白沙島</h3>
+                            <p class="text-sm text-gray-600 mb-3">岐頭親水公園場地，沙灘平坦，草地綠意盎然，交通便利。</p>
+                            <div class="flex items-center text-xs text-green-600">
+                                <i class="fa-solid fa-tree mr-1"></i>
+                                <span>300年通梁古榕值得一看</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IP联名策略卡片 -->
+            <div class="card md:col-span-4 p-6 bg-gradient-to-br from-indigo-50 to-purple-50">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-handshake text-purple-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">IP聯名策略規劃</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <h3 class="text-lg font-semibold mb-3 text-center">第一年</h3>
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-house-chimney text-blue-500 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-center text-sm text-gray-600 mb-2">飛屋環遊記</p>
+                            <p class="text-center text-xs text-gray-500">預計吸引5萬人次</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <h3 class="text-lg font-semibold mb-3 text-center">第二年</h3>
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-robot text-blue-500 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-center text-sm text-gray-600 mb-2">哆啦A夢</p>
+                            <p class="text-center text-xs text-gray-500">預計吸引8萬人次</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <h3 class="text-lg font-semibold mb-3 text-center">第三年</h3>
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-star text-blue-500 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-center text-sm text-gray-600 mb-2">小王子</p>
+                            <p class="text-center text-xs text-gray-500">預計吸引12萬人次</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 纪念品系列卡片 -->
+            <div class="card md:col-span-2 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-gift text-green-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">特色紀念品系列</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <i class="fa-solid fa-kite text-green-600 mr-3"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">風箏主題紀念品</p>
+                                <p class="text-xs text-gray-500">小型風箏、掛飾、文具等</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <i class="fa-solid fa-mountain-sun text-green-600 mr-3"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">島嶼特色紀念品</p>
+                                <p class="text-xs text-gray-500">玄武岩製品、雙心石滬飾品等</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <i class="fa-solid fa-handshake text-green-600 mr-3"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">IP聯名紀念品</p>
+                                <p class="text-xs text-gray-500">限量版合作商品</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商业合作卡片 -->
+            <div class="card md:col-span-2 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-yellow"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-store text-yellow-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">商業合作模式</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                            <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</div>
+                            <div>
+                                <p class="font-medium text-gray-800">戰略合作夥伴</p>
+                                <p class="text-xs text-gray-500">50萬元以上，享有冠名權</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                            <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</div>
+                            <div>
+                                <p class="font-medium text-gray-800">官方合作夥伴</p>
+                                <p class="text-xs text-gray-500">20-50萬元，現場展示權益</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                            <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">3</div>
+                            <div>
+                                <p class="font-medium text-gray-800">特許經營商</p>
+                                <p class="text-xs text-gray-500">繳納保證金和銷售分成</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 预算与效益卡片 -->
+            <div class="card md:col-span-4 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-teal"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-calculator text-teal-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">年度預算規劃與效益分析</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4 text-center">第一年（2026）</h3>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">預計收入</span>
+                                    <span class="text-sm font-medium">2000萬元</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">預計支出</span>
+                                    <span class="text-sm font-medium">1600萬元</span>
+                                </div>
+                                <div class="border-t pt-2 flex justify-between">
+                                    <span class="text-sm font-medium text-gray-800">預計淨利潤</span>
+                                    <span class="text-sm font-bold text-green-600">400萬元</span>
+                                </div>
+                            </div>
+                            <div class="h-32">
+                                <canvas id="budgetChart1"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4 text-center">第二年（2027）</h3>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">預計收入</span>
+                                    <span class="text-sm font-medium">3700萬元</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">預計支出</span>
+                                    <span class="text-sm font-medium">2100萬元</span>
+                                </div>
+                                <div class="border-t pt-2 flex justify-between">
+                                    <span class="text-sm font-medium text-gray-800">預計淨利潤</span>
+                                    <span class="text-sm font-bold text-green-600">1600萬元</span>
+                                </div>
+                            </div>
+                            <div class="h-32">
+                                <canvas id="budgetChart2"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <h3 class="text-lg font-semibold mb-4 text-center">第三年（2028）</h3>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">預計收入</span>
+                                    <span class="text-sm font-medium">6100萬元</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">預計支出</span>
+                                    <span class="text-sm font-medium">2700萬元</span>
+                                </div>
+                                <div class="border-t pt-2 flex justify-between">
+                                    <span class="text-sm font-medium text-gray-800">預計淨利潤</span>
+                                    <span class="text-sm font-bold text-green-600">3400萬元</span>
+                                </div>
+                            </div>
+                            <div class="h-32">
+                                <canvas id="budgetChart3"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 顾客体验卡片 -->
+            <div class="card md:col-span-4 p-6 bg-gradient-to-br from-pink-50 to-rose-50">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-pink"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-user-check text-pink-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">完整顧客旅程體驗</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-lg p-4 shadow-sm text-center">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-mobile-screen-button text-pink-500"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">預訂前</h3>
+                            <p class="text-xs text-gray-600">智能推薦、社群互動、客服諮詢</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm text-center">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-clipboard-check text-pink-500"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">預訂中</h3>
+                            <p class="text-xs text-gray-600">個性化行程、裝備預約、行程確認</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm text-center">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-kite-flying text-pink-500"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">活動當天</h3>
+                            <p class="text-xs text-gray-600">風箏體驗、IP互動、美食體驗</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm text-center">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-share-nodes text-pink-500"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">活動後</h3>
+                            <p class="text-xs text-gray-600">回訪調查、照片分享、社群互動</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 风险与应对卡片 -->
+            <div class="card md:col-span-2 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-red"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-triangle-exclamation text-red-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">潛在風險與應對</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start p-3 bg-red-50 rounded-lg">
+                            <i class="fa-solid fa-cloud-showers-heavy text-red-600 mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">天氣風險</p>
+                                <p class="text-xs text-gray-500">颱風或大雨影響活動進行</p>
+                                <p class="text-xs text-red-600">應對：購買保險，制定應急預案</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-3 bg-red-50 rounded-lg">
+                            <i class="fa-solid fa-users-viewfinder text-red-600 mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">市場風險</p>
+                                <p class="text-xs text-gray-500">出現類似活動，造成競爭</p>
+                                <p class="text-xs text-red-600">應對：持續創新，保持獨特性</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 长期发展卡片 -->
+            <div class="card md:col-span-2 p-6">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-indigo"></div>
+                <div class="relative">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-road-spire text-indigo-500 text-xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">長期發展戰略</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start p-3 bg-indigo-50 rounded-lg">
+                            <div class="w-6 h-6 bg-indigo-500 text-white rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-1">1</div>
+                            <div>
+                                <p class="font-medium text-gray-800">品牌成熟期（5年）</p>
+                                <p class="text-xs text-gray-500">參與人數達20萬人次，成為亞洲知名節慶</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-3 bg-indigo-50 rounded-lg">
+                            <div class="w-6 h-6 bg-indigo-500 text-white rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-1">2</div>
+                            <div>
+                                <p class="font-medium text-gray-800">產業生態系統</p>
+                                <p class="text-xs text-gray-500">建立風箏文化產業園，發展相關產業</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-3 bg-indigo-50 rounded-lg">
+                            <div class="w-6 h-6 bg-indigo-500 text-white rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-1">3</div>
+                            <div>
+                                <p class="font-medium text-gray-800">國際化發展</p>
+                                <p class="text-xs text-gray-500">吸引海外遊客，提升國際知名度</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 联系我们卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col justify-center items-center text-center bg-gradient-to-br from-gray-50 to-gray-100">
+                <div class="absolute top-0 left-0 w-full h-full bg-kite-pattern"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">準備好一起追風了嗎？</h2>
+                    <p class="text-gray-600 mb-6">讓我們一起在澎湖的藍天白雲下，放飛夢想，創造美好回憶！</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button class="px-6 py-3 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors">
+                            <i class="fa-solid fa-paper-plane mr-2"></i>
+                            立即預訂
+                        </button>
+                        <button class="px-6 py-3 bg-white text-blue-500 border border-blue-500 rounded-full font-medium hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-phone mr-2"></i>
+                            聯繫我們
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    // 旅游数据图表
+    const touristCtx = document.getElementById('touristChart').getContext('2d');
+    new Chart(touristCtx, {
+        type: 'bar',
+        data: {
+            labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+            datasets: [{
+                label: '遊客人次（萬）',
+                data: [5, 6, 8, 12, 18, 21, 20, 15, 10, 7, 6, 4],
+                backgroundColor: 'rgba(20, 184, 166, 0.6)',
+                borderColor: 'rgba(13, 148, 136, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: '澎湖月均遊客人次統計',
+                    font: {
+                        size: 14
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // 预算图表1
+    const budgetCtx1 = document.getElementById('budgetChart1').getContext('2d');
+    new Chart(budgetCtx1, {
+        type: 'doughnut',
+        data: {
+            labels: ['收入', '支出'],
+            datasets: [{
+                data: [2000, 1600],
+                backgroundColor: ['rgba(34, 197, 94, 0.7)', 'rgba(239, 68, 68, 0.7)'],
+                borderColor: ['rgba(22, 163, 74, 1)', 'rgba(220, 38, 38, 1)'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        padding: 10,
+                        font: {
+                            size: 10
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // 预算图表2
+    const budgetCtx2 = document.getElementById('budgetChart2').getContext('2d');
+    new Chart(budgetCtx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['收入', '支出'],
+            datasets: [{
+                data: [3700, 2100],
+                backgroundColor: ['rgba(34, 197, 94, 0.7)', 'rgba(239, 68, 68, 0.7)'],
+                borderColor: ['rgba(22, 163, 74, 1)', 'rgba(220, 38, 38, 1)'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        padding: 10,
+                        font: {
+                            size: 10
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // 预算图表3
+    const budgetCtx3 = document.getElementById('budgetChart3').getContext('2d');
+    new Chart(budgetCtx3, {
+        type: 'doughnut',
+        data: {
+            labels: ['收入', '支出'],
+            datasets: [{
+                data: [6100, 2700],
+                backgroundColor: ['rgba(34, 197, 94, 0.7)', 'rgba(239, 68, 68, 0.7)'],
+                borderColor: ['rgba(22, 163, 74, 1)', 'rgba(220, 38, 38, 1)'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        padding: 10,
+                        font: {
+                            size: 10
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+</html>
